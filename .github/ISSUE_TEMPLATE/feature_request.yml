@@ -1,0 +1,52 @@
+name: Feature request
+description: Propose a capability or change for Hiki IDE
+title: '[feat]: '
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem before the solution. Cross-component or contract changes need an ADR.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Android application
+        - Hiki Core
+        - Hiki API
+        - Hiki Engine
+        - Editor Engine
+        - Extension Engine
+        - SDK (Rust, TypeScript, Python)
+        - Native FFI
+        - Linux environment
+        - Tooling
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or impossible today, and who is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The change you would like, including API or compatibility impact.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: This changes a public contract and needs an ADR
+        - label: I am willing to implement this

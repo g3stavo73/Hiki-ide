@@ -1,0 +1,21 @@
+[package]
+name = "hiki-integration-tests"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dev-dependencies]
+hiki-api = { workspace = true }
+hiki-core = { workspace = true }
+hiki-engine = { workspace = true }
+hiki-editor-engine = { workspace = true }
+hiki-extension-engine = { workspace = true }
+hiki-sdk = { workspace = true }
+hiki-ffi = { workspace = true }
+
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

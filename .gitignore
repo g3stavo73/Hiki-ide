@@ -1,0 +1,49 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Tool caches
+.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Gradle / Android
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+*.jks
+.cxx/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# Local environment
+.env
+.env.local
+
+# Debian packaging
+/debian/.debhelper/
+/debian/tmp/
+/debian/hiki-ffi/
+/debian/files
+/debian/*.substvars
+/*.deb
+/*.buildinfo
+/*.changes

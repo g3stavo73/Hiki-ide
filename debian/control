@@ -1,0 +1,19 @@
+Source: hiki-ide
+Section: devel
+Priority: optional
+Maintainer: The Hiki IDE Authors <maintainers@hiki.dev>
+Build-Depends: debhelper-compat (= 13), cargo, rustc
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://hiki.dev
+Vcs-Git: https://github.com/hiki-ide/hiki-ide.git
+Vcs-Browser: https://github.com/hiki-ide/hiki-ide
+
+Package: hiki-ffi
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Hiki IDE C ABI library and development header
+ The Hiki C ABI lets native hosts dispatch versioned JSON requests to the
+ Hiki platform without linking Rust crates or knowing Rust types.
+ .
+ It ships libhiki_ffi.so and hiki.h for C, C++ and JNI consumers.

@@ -1,0 +1,5 @@
+hiki-ide (0.1.0) unstable; urgency=medium
+
+  * Initial packaging of the Hiki C ABI library and header.
+
+ -- The Hiki IDE Authors <maintainers@hiki.dev>  Sat, 29 Nov 2026 05:00:00 +0000

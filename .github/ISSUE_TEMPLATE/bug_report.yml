@@ -1,0 +1,60 @@
+name: Bug report
+description: Report a defect in Hiki IDE
+title: '[bug]: '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please search existing issues first.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Android application
+        - Hiki Core
+        - Hiki API
+        - Hiki Engine
+        - Editor Engine
+        - Extension Engine
+        - SDK (Rust, TypeScript, Python)
+        - Native FFI
+        - Linux environment
+        - Tooling
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: Include the exact error, logs or screenshots.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v0.1.0 or commit SHA
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Android version and device, Rust/Node/Python/JDK versions.

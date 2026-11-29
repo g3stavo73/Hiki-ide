@@ -1,0 +1,339 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiki.dev/schemas/hiki-api.schema.json",
+  "title": "Hiki API v1 envelopes",
+  "description": "Transport-neutral request and response envelopes of the Hiki API.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/response"
+    }
+  ],
+  "$defs": {
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["api", "version", "id", "op"],
+      "properties": {
+        "api": {
+          "const": "hiki"
+        },
+        "version": {
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "op": {
+          "$ref": "#/$defs/operation"
+        }
+      }
+    },
+    "response": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["api", "version", "id", "status", "result"],
+          "properties": {
+            "api": {
+              "const": "hiki"
+            },
+            "version": {
+              "const": 1
+            },
+            "id": {
+              "type": "string"
+            },
+            "status": {
+              "const": "ok"
+            },
+            "result": {
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["api", "version", "id", "status", "error"],
+          "properties": {
+            "api": {
+              "const": "hiki"
+            },
+            "version": {
+              "const": 1
+            },
+            "id": {
+              "type": "string"
+            },
+            "status": {
+              "const": "error"
+            },
+            "error": {
+              "$ref": "#/$defs/api_error"
+            }
+          }
+        }
+      ]
+    },
+    "operation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Reports API version, engines and health.",
+          "additionalProperties": false,
+          "required": ["op"],
+          "properties": {
+            "op": {
+              "const": "system_capabilities"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Creates a project.",
+          "additionalProperties": false,
+          "required": ["op", "name", "kind", "root"],
+          "properties": {
+            "op": {
+              "const": "project_create"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "kind": {
+              "enum": ["application", "library", "workspace", "other"]
+            },
+            "root": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Lists projects.",
+          "additionalProperties": false,
+          "required": ["op"],
+          "properties": {
+            "op": {
+              "const": "project_list"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Returns one project.",
+          "additionalProperties": false,
+          "required": ["op", "project_id"],
+          "properties": {
+            "op": {
+              "const": "project_get"
+            },
+            "project_id": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Opens a document and returns its text.",
+          "additionalProperties": false,
+          "required": ["op", "project_id", "path"],
+          "properties": {
+            "op": {
+              "const": "document_open"
+            },
+            "project_id": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Applies a batch of edits atomically.",
+          "additionalProperties": false,
+          "required": ["op", "document_id", "revision", "edits"],
+          "properties": {
+            "op": {
+              "const": "document_apply_edits"
+            },
+            "document_id": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "edits": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/edit"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Installs an extension from its manifest.",
+          "additionalProperties": false,
+          "required": ["op", "manifest"],
+          "properties": {
+            "op": {
+              "const": "extension_install"
+            },
+            "manifest": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    "api_error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/error_code"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "error_code": {
+      "enum": [
+        "protocol_error",
+        "unsupported_operation",
+        "invalid_id",
+        "invalid_name",
+        "project_not_found",
+        "project_exists",
+        "document_not_found",
+        "stale_revision",
+        "invalid_range",
+        "invalid_manifest",
+        "incompatible_extension",
+        "no_history",
+        "internal_error"
+      ]
+    },
+    "workspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "folders"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "folders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "kind", "root", "workspaces"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": ["application", "library", "workspace", "other"]
+        },
+        "root": {
+          "type": "string"
+        },
+        "workspaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/workspace"
+          }
+        }
+      }
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["line", "column"],
+      "properties": {
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/position"
+        },
+        "end": {
+          "$ref": "#/$defs/position"
+        }
+      }
+    },
+    "edit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["range", "text"],
+      "properties": {
+        "range": {
+          "$ref": "#/$defs/range"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "revision"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+Hiki IDE
+Copyright 2026 The Hiki IDE Authors
+
+This product is licensed under the Apache License, Version 2.0.
+
+Third-party dependencies remain under their own licenses. See the dependency manifests in each
+component (Cargo.toml, package.json, pyproject.toml, build.gradle.kts) for details, and run the
+license inventory task before a release:
+
+    hiki-dev licenses

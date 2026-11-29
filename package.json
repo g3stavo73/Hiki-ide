@@ -1,6 +1,6 @@
 {
   "name": "hiki-ide",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Hiki IDE unified monorepo: Android app, engines, API, SDKs and tooling",
   "license": "Apache-2.0",

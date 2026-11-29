@@ -1,3 +1,21 @@
+hiki-ide (0.3.0) unstable; urgency=medium
+
+  * android: turn the workspace into a real IDE with a file explorer, a
+    tabbed syntax-highlighting editor, workspace search and an integrated
+    shell that runs commands in the project directory.
+  * android: create real project directories on device and seed them with
+    starter files.
+
+ -- The Hiki IDE Authors <maintainers@hiki.dev>  Sat, 29 Nov 2026 08:05:00 +0000
+
+hiki-ide (0.2.0) unstable; urgency=medium
+
+  * android: rebuild the front end on Android 15/16 with Compose, an
+    offline-first project cache and the Hiki API JSON bridge.
+  * ci: install explicit Android SDK packages in the Android job.
+
+ -- The Hiki IDE Authors <maintainers@hiki.dev>  Sat, 29 Nov 2026 07:35:00 +0000
+
 hiki-ide (0.1.0) unstable; urgency=medium
 
   * Initial packaging of the Hiki C ABI library and header.

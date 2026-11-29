@@ -3,18 +3,30 @@
 ## Purpose
 
 The primary Hiki IDE experience on Android. Kotlin and Jetpack Compose own presentation, platform
-integration and lifecycle; the platform logic stays in Rust behind the Hiki API.
+integration and lifecycle; platform logic stays in Rust behind the Hiki API.
+
+## Platform baseline
+
+| Property    | Value                                        |
+| ----------- | -------------------------------------------- |
+| Minimum SDK | 35 (Android 15)                              |
+| Target SDK  | 36 (Android 16)                              |
+| Compile SDK | 36                                           |
+| JDK         | 21                                           |
+| Kotlin      | 2.4, with the Compose compiler plugin        |
+| UI          | Jetpack Compose with Material 3 (`material3` 1.4) |
+
+Android 15 is the floor: the application relies on enforced edge-to-edge, the predictive back
+contract and 16 KB native page alignment. Android 16 is the reference platform: the app is
+resizable, orientation agnostic and adaptive from phone to tablet, foldable and desktop windowing.
 
 ## Responsibilities
 
-- Compose UI: project browser, editor surface, extension manager.
-- Android integration: intents, storage access framework, notifications, permissions.
+- Compose UI: project browser, project detail with a scratchpad, settings.
+- Adaptive presentation: short navigation bar on phones, wide navigation rail on large screens.
+- Android integration: splash screen, edge-to-edge insets, clipboard, haptics, predictive back.
 - Lifecycle and state holders: view models exposing immutable state via `StateFlow`.
-- Binding to the Hiki API through the native FFI boundary.
-
-`HikiBridge` is the only dependency the UI receives. `InMemoryHikiBridge` keeps the app runnable
-until the JNI bridge over `libhiki_ffi` is packaged; swapping it does not change the UI or view
-model.
+- Binding to the Hiki API through the native FFI boundary, with an offline-first local cache.
 
 ## Non-goals
 
@@ -26,11 +38,48 @@ model.
 
 ```text
 apps/android/src/main/kotlin/dev/hiki/ide/
-├── HikiApplication.kt      Application entry point and dependency holder
-├── MainActivity.kt         Hosts the Compose tree
-├── data/                   HikiBridge boundary and its implementations
-└── ui/                     Composables, view models, theme
+├── HikiApplication.kt        Application entry point
+├── AppContainer.kt           Manual dependency graph and CompositionLocal
+├── MainActivity.kt           Edge-to-edge Compose host, splash screen, theme
+├── data/
+│   ├── HikiBridge.kt         API boundary and project payload
+│   ├── JsonHikiBridge.kt     JSON envelope over the FFI transport
+│   ├── InMemoryHikiBridge.kt Runnable fallback
+│   ├── ProjectRepository.kt  Offline-first cache with write-through
+│   └── local/                DataStore cache and user settings
+└── ui/
+    ├── HikiApp.kt            NavigationSuiteScaffold and type-safe NavHost
+    ├── AppViewModel.kt       Applies settings to the window theme
+    ├── navigation/           `@Serializable` destinations
+    ├── projects/             Project grid, project detail, view models
+    ├── settings/             Theme, dynamic colour and motion settings
+    ├── components/           Project card and create sheet
+    └── theme/                Colour, type, shape and motion tokens
 ```
+
+## State and data flow
+
+`HikiBridge` speaks the language-independent Hiki API. `InMemoryHikiBridge` keeps the application
+runnable until the JNI shim over `libhiki_ffi` is packaged; `JsonHikiBridge` already encodes the
+request/response envelopes, so the swap is a transport change only.
+
+`ProjectRepository` is offline-first: the DataStore cache feeds the UI, `refresh` reconciles it with
+the platform and `createProject` writes through to both sides. Failures keep the cached list and
+surface a retryable error.
+
+View models expose `StateFlow` with `SharingStarted.WhileSubscribed(5_000)`. One-off effects travel
+on a `Channel` exposed as `Flow`. The project query and kind filter survive process death through
+`SavedStateHandle`.
+
+## Modern Android features in use
+
+- Type-safe Navigation Compose routes declared as `@Serializable` destinations.
+- `NavigationSuiteScaffold` for adaptive navigation and `GridCells.Adaptive` for the project grid.
+- Material 3 Expressive motion: spring-based container transitions, switchable in settings.
+- Material You dynamic colour, with light, dark and system modes persisted in DataStore.
+- Predictive back, edge-to-edge insets, per-app locale config and the splash screen API.
+- 16 KB native page alignment and R8 full mode with resource shrinking for release builds.
+- kotlinx.serialization for the Hiki API envelope and the local project cache.
 
 ## Rules
 
@@ -38,9 +87,10 @@ apps/android/src/main/kotlin/dev/hiki/ide/
 - Long-running work happens off the main thread; view models expose `StateFlow`.
 - Every new screen has a preview and a unit test for its state holder.
 - Strings live in `res/values/strings.xml`; no hard-coded user-facing text.
-- Min SDK 26, target and compile SDK from `apps/android/gradle/libs.versions.toml`.
+- Minimum SDK 35, target and compile SDK from `apps/android/build.gradle.kts`.
 
 ## Testing
 
-Unit tests (`src/test`) cover view models and formatters with coroutine test dispatchers.
-Instrumentation tests cover top-level screens through the Compose test rule.
+Unit tests (`src/test`) cover view models, the repository and the JSON bridge with coroutine test
+dispatchers. Instrumentation tests (`src/androidTest`) cover top-level screens through the Compose
+test rule.

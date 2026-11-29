@@ -1,151 +1,108 @@
 package dev.hiki.ide.ui
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import dev.hiki.ide.R
-import dev.hiki.ide.data.ProjectSummary
-import dev.hiki.ide.ui.theme.HikiTheme
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import dev.hiki.ide.ui.navigation.HikiDestination
+import dev.hiki.ide.ui.navigation.ProjectDetailDestination
+import dev.hiki.ide.ui.navigation.ProjectsDestination
+import dev.hiki.ide.ui.navigation.SettingsDestination
+import dev.hiki.ide.ui.projects.ProjectDetailRoute
+import dev.hiki.ide.ui.projects.ProjectsRoute
+import dev.hiki.ide.ui.settings.SettingsRoute
+import dev.hiki.ide.ui.theme.LocalExpressiveMotion
+import dev.hiki.ide.ui.theme.spatialSpec
 
-/** Stateless projects screen. All state and events come from the caller. */
-@OptIn(ExperimentalMaterial3Api::class)
+/**
+ * Application shell.
+ *
+ * [NavigationSuiteScaffold] adapts between a short navigation bar on phones and a wide navigation
+ * rail on tablets, foldables and desktop windows.
+ */
 @Composable
-fun HikiApp(
-    state: ProjectsUiState,
-    onCreateProject: (String) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    var draft by rememberSaveable { mutableStateOf("") }
+fun HikiApp(modifier: Modifier = Modifier) {
+    val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = backStackEntry?.destination
+    val expressiveMotion = LocalExpressiveMotion.current
 
-    Scaffold(
-        modifier = modifier.fillMaxSize(),
-        topBar = {
-            TopAppBar(
-                title = {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_hiki_mark),
-                            contentDescription = null,
-                            tint = Color.Unspecified,
-                            modifier = Modifier.size(28.dp),
-                        )
-                        Text(stringResource(R.string.projects_title))
-                    }
-                },
-            )
+    NavigationSuiteScaffold(
+        modifier = modifier,
+        navigationSuiteItems = {
+            HikiDestination.entries.forEach { destination ->
+                val selected = currentDestination
+                    ?.hierarchy
+                    ?.any { it.hasRoute(destination.route::class) } == true
+                item(
+                    selected = selected,
+                    onClick = { navController.navigateToTopLevel(destination.route) },
+                    icon = { Icon(painterResource(destination.icon), contentDescription = null) },
+                    label = { Text(stringResource(destination.label)) },
+                )
+            }
         },
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .padding(innerPadding)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        NavHost(
+            navController = navController,
+            startDestination = ProjectsDestination,
+            enterTransition = {
+                fadeIn(tween(180)) + slideIntoContainer(
+                    towards = SlideDirection.Start,
+                    animationSpec = spatialSpec(expressiveMotion),
+                )
+            },
+            exitTransition = { fadeOut(tween(140)) },
+            popEnterTransition = {
+                fadeIn(tween(180)) + slideIntoContainer(
+                    towards = SlideDirection.End,
+                    animationSpec = spatialSpec(expressiveMotion),
+                )
+            },
+            popExitTransition = { fadeOut(tween(140)) },
         ) {
-            if (state.isLoading) {
-                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-            }
-
-            state.errorMessage?.let { message ->
-                Text(
-                    text = message,
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodyMedium,
+            composable<ProjectsDestination> {
+                ProjectsRoute(
+                    onOpenProject = { projectId ->
+                        navController.navigate(ProjectDetailDestination(projectId))
+                    },
                 )
             }
-
-            OutlinedTextField(
-                value = draft,
-                onValueChange = { draft = it },
-                label = { Text(stringResource(R.string.create_project_hint)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-
-            Button(
-                onClick = {
-                    onCreateProject(draft)
-                    draft = ""
-                },
-                enabled = draft.isNotBlank(),
-            ) {
-                Text(stringResource(R.string.create_action))
-            }
-
-            HorizontalDivider()
-
-            if (state.projects.isEmpty() && !state.isLoading) {
-                Text(
-                    text = stringResource(R.string.empty_projects),
-                    style = MaterialTheme.typography.bodyLarge,
+            composable<ProjectDetailDestination> { entry ->
+                val destination = entry.toRoute<ProjectDetailDestination>()
+                ProjectDetailRoute(
+                    projectId = destination.projectId,
+                    onBack = { navController.popBackStack() },
                 )
-            } else {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    items(state.projects, key = { project -> project.id }) { project ->
-                        ListItem(
-                            headlineContent = { Text(project.name) },
-                            supportingContent = { Text(project.kind) },
-                        )
-                    }
-                }
+            }
+            composable<SettingsDestination> {
+                SettingsRoute()
             }
         }
     }
 }
 
-@Preview(showBackground = true)
-@Composable
-private fun HikiAppPreview() {
-    HikiTheme(dynamicColor = false) {
-        HikiApp(
-            state = ProjectsUiState(
-                projects = listOf(
-                    ProjectSummary(id = "hiki-demo", name = "Hiki Demo", kind = "application"),
-                ),
-            ),
-            onCreateProject = {},
-        )
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun HikiAppEmptyPreview() {
-    HikiTheme(dynamicColor = false) {
-        HikiApp(state = ProjectsUiState(), onCreateProject = {})
+private fun NavHostController.navigateToTopLevel(route: Any) {
+    navigate(route) {
+        popUpTo(graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
     }
 }

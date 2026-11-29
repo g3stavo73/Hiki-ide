@@ -3,6 +3,9 @@
     <style name="Theme.Hiki" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/hiki_night</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>
 </resources>

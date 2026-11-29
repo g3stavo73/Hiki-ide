@@ -10,6 +10,9 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import dev.hiki.ide.data.ProjectRepository
 import dev.hiki.ide.data.ProjectSummary
+import dev.hiki.ide.data.workspace.WorkspaceRepository
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,6 +23,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Immutable UI state of the projects screen. */
 @Immutable
@@ -58,6 +62,8 @@ sealed interface ProjectsEvent {
 class ProjectsViewModel(
     private val repository: ProjectRepository,
     private val savedStateHandle: SavedStateHandle,
+    private val workspaces: WorkspaceRepository,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val query = savedStateHandle.getStateFlow(KEY_QUERY, "")
@@ -113,7 +119,12 @@ class ProjectsViewModel(
         }
         viewModelScope.launch {
             repository.createProject(name)
-                .onSuccess { project -> eventsChannel.send(ProjectsEvent.Created(project.name)) }
+                .onSuccess { project ->
+                    withContext(ioDispatcher) {
+                        runCatching { workspaces.ensureSeeded(project.id, project.name) }
+                    }
+                    eventsChannel.send(ProjectsEvent.Created(project.name))
+                }
                 .onFailure { error -> eventsChannel.send(ProjectsEvent.Failed(error.message)) }
         }
     }
@@ -148,8 +159,11 @@ class ProjectsViewModel(
         private const val KEY_KIND = "projects.kind"
         private const val STOP_TIMEOUT_MS = 5_000L
 
-        fun factory(repository: ProjectRepository): ViewModelProvider.Factory = viewModelFactory {
-            initializer { ProjectsViewModel(repository, createSavedStateHandle()) }
+        fun factory(
+            repository: ProjectRepository,
+            workspaces: WorkspaceRepository,
+        ): ViewModelProvider.Factory = viewModelFactory {
+            initializer { ProjectsViewModel(repository, createSavedStateHandle(), workspaces) }
         }
     }
 }

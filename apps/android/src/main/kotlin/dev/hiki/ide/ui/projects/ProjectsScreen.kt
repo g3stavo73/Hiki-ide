@@ -77,7 +77,7 @@ import dev.hiki.ide.ui.theme.HikiTheme
 fun ProjectsRoute(onOpenProject: (String) -> Unit) {
     val container = LocalAppContainer.current
     val viewModel: ProjectsViewModel = viewModel(
-        factory = ProjectsViewModel.factory(container.projectRepository),
+        factory = ProjectsViewModel.factory(container.projectRepository, container.workspaces),
     )
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }

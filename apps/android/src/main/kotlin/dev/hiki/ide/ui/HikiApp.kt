@@ -25,7 +25,7 @@ import dev.hiki.ide.ui.navigation.HikiDestination
 import dev.hiki.ide.ui.navigation.ProjectDetailDestination
 import dev.hiki.ide.ui.navigation.ProjectsDestination
 import dev.hiki.ide.ui.navigation.SettingsDestination
-import dev.hiki.ide.ui.projects.ProjectDetailRoute
+import dev.hiki.ide.ui.editor.EditorRoute
 import dev.hiki.ide.ui.projects.ProjectsRoute
 import dev.hiki.ide.ui.settings.SettingsRoute
 import dev.hiki.ide.ui.theme.LocalExpressiveMotion
@@ -87,7 +87,7 @@ fun HikiApp(modifier: Modifier = Modifier) {
             }
             composable<ProjectDetailDestination> { entry ->
                 val destination = entry.toRoute<ProjectDetailDestination>()
-                ProjectDetailRoute(
+                EditorRoute(
                     projectId = destination.projectId,
                     onBack = { navController.popBackStack() },
                 )

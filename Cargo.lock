@@ -4,7 +4,7 @@ version = 3
 
 [[package]]
 name = "hiki-api"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hiki-core",
  "serde",
@@ -14,7 +14,7 @@ dependencies = [
 
 [[package]]
 name = "hiki-core"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -23,14 +23,14 @@ dependencies = [
 
 [[package]]
 name = "hiki-editor-engine"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hiki-core",
 ]
 
 [[package]]
 name = "hiki-engine"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hiki-api",
  "hiki-core",
@@ -43,7 +43,7 @@ dependencies = [
 
 [[package]]
 name = "hiki-extension-engine"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hiki-core",
  "serde",
@@ -52,7 +52,7 @@ dependencies = [
 
 [[package]]
 name = "hiki-ffi"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hiki-api",
  "hiki-engine",
@@ -61,7 +61,7 @@ dependencies = [
 
 [[package]]
 name = "hiki-integration-tests"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hiki-api",
  "hiki-core",
@@ -75,7 +75,7 @@ dependencies = [
 
 [[package]]
 name = "hiki-sdk"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "hiki-api",
  "hiki-core",

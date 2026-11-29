@@ -1,3 +1,13 @@
+hiki-ide (0.3.0) unstable; urgency=medium
+
+  * android: turn the workspace into a real IDE with a file explorer, a
+    tabbed syntax-highlighting editor, workspace search and an integrated
+    shell that runs commands in the project directory.
+  * android: create real project directories on device and seed them with
+    starter files.
+
+ -- The Hiki IDE Authors <maintainers@hiki.dev>  Sat, 29 Nov 2026 08:05:00 +0000
+
 hiki-ide (0.2.0) unstable; urgency=medium
 
   * android: rebuild the front end on Android 15/16 with Compose, an

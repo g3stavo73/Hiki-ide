@@ -7,13 +7,13 @@ integration and lifecycle; platform logic stays in Rust behind the Hiki API.
 
 ## Platform baseline
 
-| Property    | Value                                        |
-| ----------- | -------------------------------------------- |
-| Minimum SDK | 35 (Android 15)                              |
-| Target SDK  | 36 (Android 16)                              |
-| Compile SDK | 36                                           |
-| JDK         | 21                                           |
-| Kotlin      | 2.4, with the Compose compiler plugin        |
+| Property    | Value                                             |
+| ----------- | ------------------------------------------------- |
+| Minimum SDK | 35 (Android 15)                                   |
+| Target SDK  | 36 (Android 16)                                   |
+| Compile SDK | 36                                                |
+| JDK         | 21                                                |
+| Kotlin      | 2.4, with the Compose compiler plugin             |
 | UI          | Jetpack Compose with Material 3 (`material3` 1.4) |
 
 Android 15 is the floor: the application relies on enforced edge-to-edge, the predictive back

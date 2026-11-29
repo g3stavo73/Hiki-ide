@@ -23,6 +23,20 @@ work on the Android application, modify the underlying engine, extend the public
 editor and update the Linux integration without coordinating independent repository versions or
 managing fragmented development histories.
 
+## Android product platform
+
+Hiki IDE is a native Android application. Android is the only product platform.
+
+- The application UI is Kotlin and Jetpack Compose. HTML, CSS, JavaScript and TypeScript do not
+  implement the primary application interface, and a WebView is not a substitute for native UI.
+- TypeScript and JavaScript remain valid for extension authoring, developer tooling, automation and
+  language integrations. They do not justify a browser edition of Hiki IDE.
+- Hiki services may use local IPC, HTTP or other transports internally. A transport is
+  infrastructure, not a product platform.
+- Minimum supported Android version is 15 (API 35). Android 16 (API 36) is the target and reference
+  platform for the complete feature set.
+- Native packaging must cover the intended ABI ecosystem, not only ARM64.
+
 ## Unified platform development
 
 Hiki is an integrated software platform, not a collection of unrelated applications and libraries.

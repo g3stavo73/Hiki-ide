@@ -66,8 +66,22 @@ hiki-dev test              # cargo test, npm test and pytest
 hiki-dev build --selective # build only components affected by changed paths
 ```
 
+## Android front end
+
+The Compose application is an adaptive IDE rather than a project browser. It includes a compact
+bottom-navigation layout and a wide rail/explorer/editor/inspector workspace, a searchable command
+palette, a tabbed code editor with line numbers and language-aware syntax highlighting, explorer
+filtering, terminal/problems/build panels, engine and extension inspection, a source outline, theme
+modes and Material You dynamic color. Workspace data and preview builds currently come from the
+in-memory bridge; the same UI boundary is ready for the JNI-backed `libhiki_ffi` bridge.
+
+See [`apps/android/README.md`](apps/android/README.md) for the front-end architecture and build
+commands.
+
 ## Repository principles
 
+- **Android is the product.** Hiki IDE ships as a native Kotlin and Jetpack Compose application.
+  There is no browser edition; TypeScript serves extensions and tooling.
 - **One platform.** Components share contracts and a lifecycle; a change is evaluated against the
   whole ecosystem.
 - **Modular by design.** Every component keeps its own boundaries, tests and interfaces.

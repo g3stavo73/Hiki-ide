@@ -1,9 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Hiki IDE</string>
-    <string name="projects_title">Projects</string>
-    <string name="create_project_hint">New project name</string>
-    <string name="create_action">Create</string>
-    <string name="empty_projects">No projects yet. Create one to get started.</string>
-    <string name="refresh_action">Refresh</string>
+
+    <string name="explorer_title">Explorer</string>
+    <string name="terminal_title">Terminal</string>
+    <string name="problems_title">Problems</string>
+    <string name="build_title">Build</string>
+
+    <string name="action_new_project">New project</string>
+    <string name="action_save">Save</string>
+    <string name="action_run">Run preview build</string>
+    <string name="action_command_palette">Command palette</string>
+    <string name="action_more">More actions</string>
+    <string name="action_close">Close</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_refresh">Refresh workspace</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_toggle_inspector">Toggle inspector</string>
+    <string name="action_theme">Cycle theme</string>
+    <string name="action_dynamic_color">Dynamic color</string>
+
+    <string name="new_project_title">Create project</string>
+    <string name="new_project_hint">Project name</string>
+    <string name="new_project_create">Create project</string>
+    <string name="close_tab">Close tab</string>
+
+    <string name="command_palette_hint">Search commands, files and actions</string>
+    <string name="command_palette_empty">No commands match your search.</string>
+    <string name="command_save">Save active file</string>
+    <string name="command_new_project">Create a new project</string>
+    <string name="command_close_tab">Close active tab</string>
+    <string name="command_next_tab">Next editor tab</string>
+    <string name="command_previous_tab">Previous editor tab</string>
+    <string name="command_toggle_explorer">Toggle explorer</string>
+    <string name="command_toggle_inspector">Toggle inspector</string>
+    <string name="command_toggle_terminal">Toggle terminal</string>
+    <string name="command_run_build">Run preview build</string>
+    <string name="command_clear_terminal">Clear terminal</string>
+    <string name="command_cycle_theme">Cycle theme</string>
+    <string name="command_dynamic_color">Toggle dynamic color</string>
+    <string name="command_refresh">Refresh workspace</string>
+    <string name="command_category_file">File</string>
+    <string name="command_category_view">View</string>
+    <string name="command_category_build">Build</string>
+    <string name="command_category_settings">Settings</string>
+    <string name="status_no_file">No file open</string>
+    <string name="status_preview">Preview</string>
+    <string name="status_line_column">Ln %1$d, Col %2$d</string>
+    <string name="status_spaces">Spaces: 4</string>
+    <string name="status_encoding">UTF-8</string>
+
+    <string name="explorer_search_hint">Filter files</string>
+    <string name="explorer_empty">No files match this filter.</string>
+    <string name="explorer_new_project">New project</string>
+
+    <string name="editor_empty_title">Open a file to start editing</string>
+    <string name="editor_empty_body">Choose a file in Explorer or use the command palette.</string>
+    <string name="tabs_empty">No open tabs</string>
+
+    <string name="inspector_project">Project</string>
+    <string name="inspector_engines">Rust engines</string>
+    <string name="inspector_extensions">Extensions</string>
+    <string name="inspector_outline">Outline</string>
+    <string name="inspector_about">About</string>
+    <string name="inspector_about_body">Hiki IDE is a native Android development environment. Compose owns the interface; Rust owns the platform.</string>
+    <string name="inspector_git_summary">M%1$d  ·  A%2$d</string>
+    <string name="inspector_engine_healthy">online</string>
+    <string name="inspector_engine_unavailable">pending</string>
+    <string name="inspector_outline_empty">No symbols detected.</string>
+
+    <string name="terminal_empty">Terminal is empty.</string>
+    <string name="problems_empty">No problems detected.</string>
+    <string name="build_idle">No build running</string>
+    <string name="build_running">Building preview</string>
+    <string name="build_success">Preview build complete</string>
+    <string name="build_failure">Build failed</string>
+    <string name="build_run">Run preview build</string>
+    <string name="build_hint">The preview pipeline is visual only. Gradle and JNI execution arrive with the Linux environment.</string>
+
+    <string name="nav_explorer">Explorer</string>
+    <string name="nav_editor">Editor</string>
+    <string name="nav_terminal">Terminal</string>
+    <string name="nav_inspector">Inspector</string>
+
+    <string name="theme_system">System theme</string>
+    <string name="theme_dark">Dark theme</string>
+    <string name="theme_light">Light theme</string>
 </resources>

@@ -1,151 +1,209 @@
 package dev.hiki.ide.ui
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Terminal
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.ListItem
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.hiki.ide.R
-import dev.hiki.ide.data.ProjectSummary
-import dev.hiki.ide.ui.theme.HikiTheme
 
-/** Stateless projects screen. All state and events come from the caller. */
-@OptIn(ExperimentalMaterial3Api::class)
+/** Adaptive IDE shell: compact bottom navigation or an expanded multi-pane layout. */
 @Composable
 fun HikiApp(
-    state: ProjectsUiState,
-    onCreateProject: (String) -> Unit,
+    state: IdeUiState,
+    actions: IdeActions,
     modifier: Modifier = Modifier,
 ) {
-    var draft by rememberSaveable { mutableStateOf("") }
-
-    Scaffold(
-        modifier = modifier.fillMaxSize(),
-        topBar = {
-            TopAppBar(
-                title = {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_hiki_mark),
-                            contentDescription = null,
-                            tint = Color.Unspecified,
-                            modifier = Modifier.size(28.dp),
-                        )
-                        Text(stringResource(R.string.projects_title))
-                    }
-                },
+    Box(modifier = modifier.fillMaxSize()) {
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val compact = maxWidth < 840.dp
+            val showInspector = maxWidth >= 1200.dp
+            if (compact) {
+                CompactShell(state = state, actions = actions)
+            } else {
+                ExpandedShell(state = state, actions = actions, showInspector = showInspector)
+            }
+        }
+        if (state.isCommandPaletteOpen) {
+            CommandPalette(state = state, actions = actions)
+        }
+        if (state.isNewProjectDialogOpen) {
+            NewProjectDialog(
+                onDismiss = actions.onDismissNewProject,
+                onCreate = actions.onCreateProject,
             )
+        }
+    }
+}
+
+@Composable
+private fun CompactShell(state: IdeUiState, actions: IdeActions) {
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = { IdeTopBar(state = state, actions = actions, compact = true) },
+        bottomBar = {
+            NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+                NavigationBarItem(
+                    selected = state.compactSection == CompactSection.Explorer,
+                    onClick = { actions.onSelectCompactSection(CompactSection.Explorer) },
+                    icon = { Icon(Icons.Outlined.Folder, contentDescription = null) },
+                    label = { Text(stringResource(R.string.nav_explorer)) },
+                )
+                NavigationBarItem(
+                    selected = state.compactSection == CompactSection.Editor,
+                    onClick = { actions.onSelectCompactSection(CompactSection.Editor) },
+                    icon = { Icon(Icons.Outlined.Code, contentDescription = null) },
+                    label = { Text(stringResource(R.string.nav_editor)) },
+                )
+                NavigationBarItem(
+                    selected = state.compactSection == CompactSection.Terminal,
+                    onClick = { actions.onSelectCompactSection(CompactSection.Terminal) },
+                    icon = { Icon(Icons.Outlined.Terminal, contentDescription = null) },
+                    label = { Text(stringResource(R.string.nav_terminal)) },
+                )
+                NavigationBarItem(
+                    selected = state.compactSection == CompactSection.Inspector,
+                    onClick = { actions.onSelectCompactSection(CompactSection.Inspector) },
+                    icon = { Icon(Icons.Outlined.Tune, contentDescription = null) },
+                    label = { Text(stringResource(R.string.nav_inspector)) },
+                )
+            }
         },
     ) { innerPadding ->
-        Column(
+        Crossfade(
+            targetState = state.compactSection,
             modifier = Modifier
                 .padding(innerPadding)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            if (state.isLoading) {
-                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-            }
-
-            state.errorMessage?.let { message ->
-                Text(
-                    text = message,
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-
-            OutlinedTextField(
-                value = draft,
-                onValueChange = { draft = it },
-                label = { Text(stringResource(R.string.create_project_hint)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-
-            Button(
-                onClick = {
-                    onCreateProject(draft)
-                    draft = ""
-                },
-                enabled = draft.isNotBlank(),
-            ) {
-                Text(stringResource(R.string.create_action))
-            }
-
-            HorizontalDivider()
-
-            if (state.projects.isEmpty() && !state.isLoading) {
-                Text(
-                    text = stringResource(R.string.empty_projects),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-            } else {
-                LazyColumn(
+                .fillMaxSize(),
+            label = "compact-section",
+        ) { section ->
+            when (section) {
+                CompactSection.Explorer -> ExplorerPane(state, actions, Modifier.fillMaxSize())
+                CompactSection.Editor -> EditorPane(
+                    state = state,
+                    actions = actions,
                     modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    items(state.projects, key = { project -> project.id }) { project ->
-                        ListItem(
-                            headlineContent = { Text(project.name) },
-                            supportingContent = { Text(project.kind) },
-                        )
-                    }
-                }
+                    showBottomPanel = false,
+                    compactStatusBar = true,
+                )
+
+                CompactSection.Terminal -> BottomPanel(
+                    state = state,
+                    actions = actions,
+                    modifier = Modifier.fillMaxSize(),
+                    expanded = true,
+                )
+
+                CompactSection.Inspector -> InspectorPane(state, actions, Modifier.fillMaxSize())
             }
         }
     }
 }
 
-@Preview(showBackground = true)
 @Composable
-private fun HikiAppPreview() {
-    HikiTheme(dynamicColor = false) {
-        HikiApp(
-            state = ProjectsUiState(
-                projects = listOf(
-                    ProjectSummary(id = "hiki-demo", name = "Hiki Demo", kind = "application"),
-                ),
-            ),
-            onCreateProject = {},
-        )
+private fun ExpandedShell(
+    state: IdeUiState,
+    actions: IdeActions,
+    showInspector: Boolean,
+) {
+    Column(modifier = Modifier.fillMaxSize()) {
+        IdeTopBar(state = state, actions = actions, compact = false)
+        Row(modifier = Modifier.fillMaxSize()) {
+            NavigationRail(
+                modifier = Modifier.fillMaxHeight(),
+                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            ) {
+                NavigationRailItem(
+                    selected = state.isExplorerVisible,
+                    onClick = actions.onToggleExplorer,
+                    icon = { Icon(Icons.Outlined.Folder, contentDescription = null) },
+                    label = { Text(stringResource(R.string.nav_explorer)) },
+                )
+                NavigationRailItem(
+                    selected = state.isInspectorVisible,
+                    onClick = actions.onToggleInspector,
+                    icon = { Icon(Icons.Outlined.Tune, contentDescription = null) },
+                    label = { Text(stringResource(R.string.nav_inspector)) },
+                )
+                Spacer(modifier = Modifier.weight(1f))
+                IconButton(onClick = actions.onOpenCommandPalette) {
+                    Icon(
+                        Icons.Outlined.Search,
+                        contentDescription = stringResource(R.string.action_command_palette),
+                    )
+                }
+                IconButton(onClick = actions.onCycleTheme) {
+                    Icon(
+                        Icons.Outlined.Palette,
+                        contentDescription = stringResource(R.string.action_theme),
+                    )
+                }
+            }
+            VerticalRule()
+            if (state.isExplorerVisible) {
+                ExplorerPane(
+                    state = state,
+                    actions = actions,
+                    modifier = Modifier
+                        .width(288.dp)
+                        .fillMaxHeight(),
+                )
+                VerticalRule()
+            }
+            EditorPane(
+                state = state,
+                actions = actions,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+            )
+            if (state.isInspectorVisible && showInspector) {
+                VerticalRule()
+                InspectorPane(
+                    state = state,
+                    actions = actions,
+                    modifier = Modifier
+                        .width(320.dp)
+                        .fillMaxHeight(),
+                )
+            }
+        }
     }
 }
 
-@Preview(showBackground = true)
 @Composable
-private fun HikiAppEmptyPreview() {
-    HikiTheme(dynamicColor = false) {
-        HikiApp(state = ProjectsUiState(), onCreateProject = {})
-    }
+internal fun VerticalRule() {
+    Box(
+        modifier = Modifier
+            .width(1.dp)
+            .fillMaxHeight()
+            .background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
+    )
 }

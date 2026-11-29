@@ -13,13 +13,15 @@ justification; competing implementations of the same subsystem are not allowed.
 | C++                     | Specialized native components and existing C++ libraries only               | `crates/` (justified per use)  |
 | TypeScript / JavaScript | Extensions, developer tooling, automation, bindings                         | `sdk/typescript`, `extensions` |
 | Python                  | Development utilities, automation, test infrastructure                      | `tools/hiki_dev`, `sdk/python` |
-| Bash                    | Linux environment, Debian integration, workflow scripts                     | `linux`                        |
+| Bash                    | Linux environment, Debian integration, workflow scripts                     | `tools/bootstrap.sh`, `debian` |
 | XML                     | Android resources, manifests, configuration formats                         | `apps/android`                 |
 
 ## Rules
 
 - Rust is the primary implementation language of the core and engines. C++ does not replace it.
 - Kotlin owns the Android application layer; business logic belongs in Rust behind the API.
+- The product interface is native Kotlin and Compose. HTML, CSS, JavaScript and WebView are not
+  application UI technologies; TypeScript is limited to tooling, extensions and bindings.
 - The public API contract is language-independent even though Rust implements it.
 - Scripting languages are for tooling and extensions, not for core services.
 - Every dependency must be license-compatible with Apache 2.0 and recorded in the component

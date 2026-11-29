@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#FFFFFF</color>
-    <color name="hiki_violet">#6D3BF5</color>
-    <color name="hiki_blue">#3E5EDE</color>
-    <color name="hiki_ink">#16121F</color>
     <color name="hiki_night">#0B0A12</color>
 </resources>

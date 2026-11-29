@@ -10,7 +10,8 @@ export class HttpTransport implements Transport {
 
   constructor(endpoint: string, fetchImpl: typeof fetch = fetch) {
     this.#endpoint = endpoint;
-    this.#fetch = fetchImpl;
+    // Browsers reject an unbound `fetch` call ("Illegal invocation"), so bind it to the global.
+    this.#fetch = fetchImpl.bind(globalThis);
   }
 
   async send(request: string): Promise<string> {

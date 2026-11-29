@@ -6,6 +6,8 @@ This file is for AI agents and new contributors working in the Hiki IDE monorepo
 
 - One repository holds the whole platform. Do not create sibling repositories or vendored copies
   of a component to work around a build issue.
+- Hiki IDE is a native Android product. Do not add a browser edition, web UI, WebView shell or a
+  second application entry point. TypeScript stays in tooling, extensions and language bindings.
 - Keep component boundaries: the Android app talks to the Hiki API, not to engine internals.
 - The Hiki API contract must stay language-independent. Adding a Rust type does not change the
   public contract until the contract in `crates/hiki-api` and the SDKs agree.

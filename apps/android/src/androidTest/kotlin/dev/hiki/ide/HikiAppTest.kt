@@ -5,7 +5,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.hiki.ide.ui.HikiApp
-import dev.hiki.ide.ui.ProjectsUiState
+import dev.hiki.ide.ui.IdeActions
+import dev.hiki.ide.ui.IdeUiState
 import dev.hiki.ide.ui.theme.HikiTheme
 import org.junit.Rule
 import org.junit.Test
@@ -18,14 +19,13 @@ class HikiAppTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun showsEmptyState() {
+    fun showsEditorEmptyState() {
         composeRule.setContent {
-            HikiTheme(dynamicColor = false) {
-                HikiApp(state = ProjectsUiState(), onCreateProject = {})
+            HikiTheme {
+                HikiApp(state = IdeUiState(), actions = IdeActions())
             }
         }
 
-        composeRule.onNodeWithText("No projects yet. Create one to get started.")
-            .assertIsDisplayed()
+        composeRule.onNodeWithText("Open a file to start editing").assertIsDisplayed()
     }
 }

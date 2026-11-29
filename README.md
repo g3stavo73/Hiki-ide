@@ -1,1 +1,88 @@
-# Hiki-ide
+# Hiki IDE
+
+Hiki IDE is an open-source Android development platform. The Android application, the Hiki API,
+the Hiki Core, the editor and extension engines, the SDKs, the Linux development environment and
+all supporting tooling live in this single repository and evolve together.
+
+> One platform. One repository. One unified ecosystem.
+
+## What is in this repository
+
+| Area                | Path                           | Language                | Responsibility                                                 |
+| ------------------- | ------------------------------ | ----------------------- | -------------------------------------------------------------- |
+| Android application | `apps/android`                 | Kotlin, Jetpack Compose | User interface, Android platform integration, lifecycle        |
+| Hiki Core           | `crates/hiki-core`             | Rust                    | Projects, workspaces, domain model, shared primitives          |
+| Hiki API            | `crates/hiki-api`              | Rust                    | Versioned, language-independent service contracts              |
+| Hiki Engine         | `crates/hiki-engine`           | Rust                    | Engine registry, coordination, health and capability reporting |
+| Editor Engine       | `crates/hiki-editor-engine`    | Rust                    | Document buffers, edits, undo/redo                             |
+| Extension Engine    | `crates/hiki-extension-engine` | Rust                    | Extension manifests, permissions, compatibility                |
+| Rust SDK            | `crates/hiki-sdk`              | Rust                    | Ergonomic client over the Hiki API                             |
+| Native FFI          | `native/hiki-ffi`              | C, Rust                 | Stable C ABI for non-Rust consumers                            |
+| TypeScript SDK      | `sdk/typescript`               | TypeScript              | Extension authoring and tooling client                         |
+| Python SDK          | `sdk/python`                   | Python                  | Automation and test client                                     |
+| Extensions          | `extensions`                   | TypeScript              | Example and first-party extensions                             |
+| Linux environment   | `linux`                        | Bash, Debian packaging  | Development environment and packaging                          |
+| Tooling             | `tools/dev`                    | Python                  | Monorepo task runner and checks                                |
+| Architecture        | `docs`                         | Markdown                | Charter, specifications, decisions                             |
+
+## Quick start
+
+Requirements: Rust (stable, see `rust-toolchain.toml`), Node.js 20+, Python 3.11+, JDK 17 and the
+Android SDK for the application module, plus `bash` for the Linux environment.
+
+```bash
+# Rust workspace: build, test, lint
+cargo build --workspace
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+
+# TypeScript SDK and extensions
+npm install
+npm run build --workspaces
+npm test --workspaces
+
+# Python tooling and SDK
+python -m pip install -e '.[dev]'
+hiki-dev doctor
+pytest
+
+# Android application (requires JDK 17 and the Android SDK)
+gradle :apps:android:assembleDebug
+gradle :apps:android:testDebugUnitTest
+```
+
+`hiki-dev` is the preferred entry point because it runs the same commands CI runs:
+
+```bash
+hiki-dev doctor            # verify toolchains and repository layout
+hiki-dev fmt --check       # rustfmt, prettier and ruff formatting
+hiki-dev lint              # clippy, ruff, tsc and markdownlint
+hiki-dev test              # cargo test, npm test and pytest
+hiki-dev build --selective # build only components affected by changed paths
+```
+
+## Repository principles
+
+- **One platform.** Components share contracts and a lifecycle; a change is evaluated against the
+  whole ecosystem.
+- **Modular by design.** Every component keeps its own boundaries, tests and interfaces.
+- **Selective builds.** Components build and test independently; the full workspace build stays
+  possible and is exercised by CI.
+- **Language-independent API.** The Hiki API contract is not tied to Rust, even though Rust is its
+  primary implementation.
+- **Open ecosystem.** Extensions add functionality; specialized distributions may fork this
+  repository or build on it, within the Apache License 2.0 terms.
+
+## Documentation
+
+- [Architecture overview](docs/architecture/overview.md)
+- [Monorepo charter](docs/architecture/charter.md)
+- [Technology stack](docs/architecture/technology-stack.md)
+- [Component specifications](docs/architecture/components/README.md)
+- [Architecture decision records](docs/adr/README.md)
+- [Contributing](CONTRIBUTING.md)
+- [Governance](docs/governance.md)
+
+## License
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

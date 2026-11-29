@@ -1,0 +1,9 @@
+{
+  "id": "dev.hiki.hello-world",
+  "name": "Hello World",
+  "version": "0.1.0",
+  "publisher": "hiki",
+  "api": { "min": "1.0.0", "max": "1.99.0" },
+  "permissions": ["workspace.read"],
+  "entry": { "kind": "typescript", "main": "dist/index.js" }
+}

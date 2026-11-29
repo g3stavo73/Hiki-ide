@@ -1,0 +1,20 @@
+# Component owners. Replace teams with your organisation's handles.
+*                                   @hiki-ide/maintainers
+
+/crates/hiki-core/                  @hiki-ide/core
+/crates/hiki-api/                   @hiki-ide/api
+/crates/hiki-engine/                @hiki-ide/engine
+/crates/hiki-editor-engine/         @hiki-ide/editor
+/crates/hiki-extension-engine/      @hiki-ide/extensions
+/crates/hiki-sdk/                   @hiki-ide/sdk
+/native/                            @hiki-ide/native
+/apps/android/                      @hiki-ide/android
+/sdk/typescript/                    @hiki-ide/sdk
+/sdk/python/                        @hiki-ide/sdk
+/extensions/                        @hiki-ide/extensions
+/linux/                             @hiki-ide/linux
+/debian/                            @hiki-ide/linux
+/tools/dev/                         @hiki-ide/tooling
+/docs/adr/                          @hiki-ide/maintainers
+/docs/architecture/                 @hiki-ide/maintainers
+/.github/                           @hiki-ide/maintainers

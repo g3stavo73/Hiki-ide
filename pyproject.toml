@@ -1,0 +1,35 @@
+[project]
+name = "hiki-dev"
+version = "0.1.0"
+description = "Development tooling for the Hiki IDE monorepo"
+readme = "tools/dev/README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "The Hiki IDE Authors" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+hiki-dev = "hiki_dev.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tools/dev/src/hiki_dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tools/dev/tests", "sdk/python/tests"]
+pythonpath = ["tools/dev/src", "sdk/python/src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["target", "node_modules", ".gradle"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]

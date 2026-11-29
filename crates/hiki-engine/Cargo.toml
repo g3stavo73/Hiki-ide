@@ -1,0 +1,21 @@
+[package]
+name = "hiki-engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+hiki-core = { workspace = true }
+hiki-editor-engine = { workspace = true }
+hiki-extension-engine = { workspace = true }
+hiki-api = { workspace = true }
+serde_json = { workspace = true }
+
+serde = { workspace = true }
+
+thiserror = { workspace = true }
+
+[lints]
+workspace = true

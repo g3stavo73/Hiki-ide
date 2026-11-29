@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+
+include /usr/share/dpkg/architecture.mk
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	# Rust builds through cargo; there is no configure step.
+
+override_dh_auto_build:
+	cargo build --release -p hiki-ffi
+
+override_dh_auto_test:
+	cargo test --workspace
+
+override_dh_auto_install:
+	install -Dm755 target/release/libhiki_ffi.so \
+		debian/hiki-ffi/usr/lib/$(DEB_HOST_MULTIARCH)/libhiki_ffi.so
+	install -Dm644 native/hiki-ffi/include/hiki.h \
+		debian/hiki-ffi/usr/include/hiki.h

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hiki IDE</string>
+    <string name="projects_title">Projects</string>
+    <string name="create_project_hint">New project name</string>
+    <string name="create_action">Create</string>
+    <string name="empty_projects">No projects yet. Create one to get started.</string>
+    <string name="refresh_action">Refresh</string>
+</resources>

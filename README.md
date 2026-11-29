@@ -32,8 +32,8 @@ all supporting tooling live in this single repository and evolve together.
 
 ## Quick start
 
-Requirements: Rust (stable, see `rust-toolchain.toml`), Node.js 20+, Python 3.11+, JDK 21 and the
-Android SDK (platform 36) for the application module, plus `bash` for the Linux environment.
+Requirements: Rust (stable, see `rust-toolchain.toml`), Node.js 20+, Python 3.11+, JDK 17 and the
+Android SDK for the application module, plus `bash` for the Linux environment.
 
 ```bash
 # Rust workspace: build, test, lint
@@ -51,7 +51,7 @@ python -m pip install -e '.[dev]'
 hiki-dev doctor
 pytest
 
-# Android application (requires JDK 21 and Android SDK platform 36)
+# Android application (requires JDK 17 and the Android SDK)
 gradle -p apps/android assembleDebug
 gradle -p apps/android testDebugUnitTest
 ```

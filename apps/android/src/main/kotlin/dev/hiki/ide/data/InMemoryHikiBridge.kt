@@ -24,14 +24,7 @@ class InMemoryHikiBridge(
         require(trimmed.isNotEmpty()) { "Project name must not be blank" }
 
         return mutex.withLock {
-            val slug = slug(trimmed)
-            require(projects.none { it.id == slug }) { "Project $slug already exists" }
-            val project = ProjectSummary(
-                id = slug,
-                name = trimmed,
-                kind = "application",
-                root = "/work/$slug",
-            )
+            val project = ProjectSummary(id = slug(trimmed), name = trimmed, kind = "application")
             projects += project
             project
         }

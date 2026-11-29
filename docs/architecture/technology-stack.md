@@ -32,8 +32,5 @@ justification; competing implementations of the same subsystem are not allowed.
 | Rust                  | stable, MSRV 1.82 | `rust-toolchain.toml`, `Cargo.toml`      |
 | Node.js               | 20+               | `package.json` `engines`                 |
 | Python                | 3.11+             | `pyproject.toml`                         |
-| JDK                   | 21                | `apps/android/build.gradle.kts`          |
-| Android Gradle Plugin | 8.13              | `apps/android/gradle/libs.versions.toml` |
-| Kotlin                | 2.4               | `apps/android/gradle/libs.versions.toml` |
-| Jetpack Compose BOM   | 2026.06           | `apps/android/gradle/libs.versions.toml` |
-| Android SDK           | min 35, target 36 | `apps/android/build.gradle.kts`          |
+| JDK                   | 17                | `apps/android/gradle/libs.versions.toml` |
+| Android Gradle Plugin | 8.7               | `apps/android/gradle/libs.versions.toml` |

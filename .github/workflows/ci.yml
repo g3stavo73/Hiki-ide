@@ -145,7 +145,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx markdownlint-cli2 README.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md AGENTS.md "docs/**/*.md"
+      - run: npx markdownlint-cli2 README.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md AGENTS.md brand/README.md "docs/**/*.md"
 
   hygiene:
     name: Repository hygiene

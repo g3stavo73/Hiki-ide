@@ -12,31 +12,49 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
-private val HikiBlue = Color(0xFF00658F)
-private val HikiBlueLight = Color(0xFF7FD0FF)
-private val HikiDark = Color(0xFF00344A)
+private val HikiViolet = Color(0xFF6D3BF5)
+private val HikiVioletLight = Color(0xFFB9A2FF)
+private val HikiBlue = Color(0xFF3E5EDE)
+private val HikiBlueLight = Color(0xFF9DB4FF)
+private val HikiInk = Color(0xFF16121F)
+private val HikiNight = Color(0xFF0B0A12)
 
 private val LightColors = lightColorScheme(
-    primary = HikiBlue,
+    primary = HikiViolet,
     onPrimary = Color.White,
-    primaryContainer = HikiBlueLight,
-    onPrimaryContainer = HikiDark,
-    secondary = Color(0xFF4F616E),
+    primaryContainer = Color(0xFFEDE7FF),
+    onPrimaryContainer = Color(0xFF1E1145),
+    secondary = HikiBlue,
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFFE2E8FF),
+    onSecondaryContainer = Color(0xFF101A44),
+    tertiary = Color(0xFF8A4BF6),
+    background = Color(0xFFFBFAFF),
+    onBackground = HikiInk,
+    surface = Color(0xFFFBFAFF),
+    onSurface = HikiInk,
 )
 
 private val DarkColors = darkColorScheme(
-    primary = HikiBlueLight,
-    onPrimary = HikiDark,
-    primaryContainer = Color(0xFF004C6C),
-    onPrimaryContainer = HikiBlueLight,
-    secondary = Color(0xFFB6C9D8),
+    primary = HikiVioletLight,
+    onPrimary = Color(0xFF24105C),
+    primaryContainer = Color(0xFF3A1E8F),
+    onPrimaryContainer = Color(0xFFE7DEFF),
+    secondary = HikiBlueLight,
+    onSecondary = Color(0xFF0A1A4A),
+    secondaryContainer = Color(0xFF1B2C66),
+    onSecondaryContainer = Color(0xFFDCE4FF),
+    background = HikiNight,
+    onBackground = Color(0xFFE9E6F2),
+    surface = Color(0xFF12101B),
+    onSurface = Color(0xFFE9E6F2),
 )
 
 /** Hiki design system entry point. */
 @Composable
 fun HikiTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val colorScheme = when {

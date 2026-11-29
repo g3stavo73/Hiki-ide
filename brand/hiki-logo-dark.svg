@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" role="img" aria-labelledby="hiki-logo-dark-title">
+  <title id="hiki-logo-dark-title">Hiki IDE</title>
+  <defs>
+    <linearGradient id="dark-left" x1="132" y1="138" x2="192" y2="346" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8A4BF6" />
+      <stop offset="1" stop-color="#7736EE" />
+    </linearGradient>
+    <linearGradient id="dark-right" x1="308" y1="138" x2="378" y2="346" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5B7DFB" />
+      <stop offset="1" stop-color="#3E5EDE" />
+    </linearGradient>
+    <linearGradient id="dark-band" x1="192" y1="232" x2="308" y2="288" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5D2FDB" />
+      <stop offset="1" stop-color="#4C21C6" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(-50 -40) scale(0.58)" stroke-linejoin="round" stroke-width="12">
+    <path d="M192 232 L308 204 L308 260 L192 288 Z" fill="url(#dark-band)" stroke="url(#dark-band)" />
+    <path d="M192 138 L132 174 L132 310 L192 346 Z" fill="url(#dark-left)" stroke="url(#dark-left)" />
+    <path d="M308 138 L378 174 L378 310 L308 346 Z" fill="url(#dark-right)" stroke="url(#dark-right)" />
+  </g>
+  <text x="210" y="140" font-family="Poppins, Montserrat, 'Segoe UI', system-ui, sans-serif" font-size="112" font-weight="600" letter-spacing="-2">
+    <tspan fill="#FFFFFF">Hiki</tspan>
+    <tspan fill="#9B7BFF" dx="26">IDE</tspan>
+  </text>
+</svg>

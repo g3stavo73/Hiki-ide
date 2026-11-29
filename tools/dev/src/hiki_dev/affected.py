@@ -36,6 +36,7 @@ COMPONENTS: dict[str, tuple[str, ...]] = {
     "python": ("sdk/python/", "tools/dev/", "pyproject.toml"),
     "docs": (
         "docs/",
+        "brand/",
         "README.md",
         "CONTRIBUTING.md",
         "SECURITY.md",

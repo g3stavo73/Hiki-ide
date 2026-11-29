@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="hiki-mark-title">
+  <title id="hiki-mark-title">Hiki IDE mark</title>
+  <defs>
+    <linearGradient id="hiki-left" x1="132" y1="138" x2="192" y2="346" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8A4BF6" />
+      <stop offset="1" stop-color="#7736EE" />
+    </linearGradient>
+    <linearGradient id="hiki-right" x1="308" y1="138" x2="378" y2="346" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5B7DFB" />
+      <stop offset="1" stop-color="#3E5EDE" />
+    </linearGradient>
+    <linearGradient id="hiki-band" x1="192" y1="232" x2="308" y2="288" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5D2FDB" />
+      <stop offset="1" stop-color="#4C21C6" />
+    </linearGradient>
+  </defs>
+  <g stroke-linejoin="round" stroke-width="12">
+    <path d="M192 232 L308 204 L308 260 L192 288 Z" fill="url(#hiki-band)" stroke="url(#hiki-band)" />
+    <path d="M192 138 L132 174 L132 310 L192 346 Z" fill="url(#hiki-left)" stroke="url(#hiki-left)" />
+    <path d="M308 138 L378 174 L378 310 L308 346 Z" fill="url(#hiki-right)" stroke="url(#hiki-right)" />
+  </g>
+</svg>

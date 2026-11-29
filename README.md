@@ -1,5 +1,9 @@
 # Hiki IDE
 
+<p align="center">
+  <img src="brand/hiki-mark.svg" alt="Hiki IDE mark" width="112" />
+</p>
+
 Hiki IDE is an open-source Android development platform. The Android application, the Hiki API,
 the Hiki Core, the editor and extension engines, the SDKs, the Linux development environment and
 all supporting tooling live in this single repository and evolve together.
@@ -24,6 +28,7 @@ all supporting tooling live in this single repository and evolve together.
 | Linux environment   | `linux`                        | Bash, Debian packaging  | Development environment and packaging                          |
 | Tooling             | `tools/dev`                    | Python                  | Monorepo task runner and checks                                |
 | Architecture        | `docs`                         | Markdown                | Charter, specifications, decisions                             |
+| Brand               | `brand`                        | SVG                     | Mark, lockups, palette and usage rules                         |
 
 ## Quick start
 
@@ -79,6 +84,7 @@ hiki-dev build --selective # build only components affected by changed paths
 - [Monorepo charter](docs/architecture/charter.md)
 - [Technology stack](docs/architecture/technology-stack.md)
 - [Component specifications](docs/architecture/components/README.md)
+- [Brand assets and palette](brand/README.md)
 - [Architecture decision records](docs/adr/README.md)
 - [Contributing](CONTRIBUTING.md)
 - [Governance](docs/governance.md)

@@ -183,6 +183,7 @@ def cmd_lint(args: argparse.Namespace) -> int:
                     "SECURITY.md",
                     "CODE_OF_CONDUCT.md",
                     "AGENTS.md",
+                    "brand/README.md",
                     "docs/**/*.md",
                 ],
                 dry_run=args.dry_run,

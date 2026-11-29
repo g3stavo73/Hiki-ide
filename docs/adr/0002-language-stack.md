@@ -19,7 +19,7 @@ Assign each language a single area of responsibility:
 
 - **Kotlin + Jetpack Compose**: Android application, UI, platform integration, lifecycle.
 - **Rust**: Hiki Core, Hiki API implementation, engines and performance-sensitive services.
-- **C**: stable ABI and low-level native boundary (`native/hiki-ffi`).
+- **C**: stable ABI and low-level native boundary (`crates/hiki-ffi`).
 - **Java**: JVM interoperability where direct Java APIs are required.
 - **C++**: only for specialized native components or existing C++ libraries, with justification.
 - **TypeScript/JavaScript**: extensions, developer tooling, automation and bindings.

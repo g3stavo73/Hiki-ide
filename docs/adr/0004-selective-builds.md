@@ -16,7 +16,7 @@ Keep strict component boundaries and build selectively:
 
 - Each component is a separate Cargo package, npm workspace or the single Gradle module.
 - Dependencies only point downwards: `core` <- engines <- `api` <- SDKs/hosts.
-- `tools/dev` maps changed paths to affected components and runs only their checks on pull
+- `tools/hiki_dev` maps changed paths to affected components and runs only their checks on pull
   requests.
 - The default branch and release candidates run the full workspace build and test matrix.
 

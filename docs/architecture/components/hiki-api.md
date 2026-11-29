@@ -21,7 +21,7 @@ Error    { "api": "hiki", "version": 1, "id": "<request-id>", "status": "error",
 ```
 
 Operations are tagged enums so that every language can implement them without Rust knowledge.
-The JSON schema in `schemas/hiki-api.schema.json` mirrors this contract and is validated in CI.
+The JSON schema in `crates/hiki-api/schema/hiki-api.schema.json` mirrors this contract and is validated in CI.
 
 ## Operations (v1)
 
@@ -49,5 +49,5 @@ The JSON schema in `schemas/hiki-api.schema.json` mirrors this contract and is v
 
 ## Testing
 
-Round-trip serialization tests for every operation, golden JSON fixtures in `schemas/`, and
+Round-trip serialization tests for every operation, golden JSON fixtures beside the schema, and
 compatibility tests that assert the published version.

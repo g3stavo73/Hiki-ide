@@ -18,7 +18,7 @@ implementation.
 Define the public API as a versioned, transport-neutral JSON contract:
 
 - Request and response envelopes carry `api`, `version`, `id` and a tagged `op`/`result`.
-- The contract is implemented in `crates/hiki-api`, mirrored in `schemas/hiki-api.schema.json`, and
+- The contract is implemented in `crates/hiki-api`, mirrored in `crates/hiki-api/schema/hiki-api.schema.json`, and
   hand-written in the SDKs.
 - Transports (in-process, C ABI, future local IPC) carry the same messages without altering them.
 - Error codes are stable strings owned by the contract, not Rust enum names.

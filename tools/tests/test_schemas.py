@@ -8,7 +8,7 @@ from pathlib import Path
 
 from hiki_dev.schemas import validate_manifest
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def valid_manifest() -> dict[str, object]:

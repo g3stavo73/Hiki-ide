@@ -10,7 +10,7 @@ from hiki_dev.affected import COMPONENTS, components_for
 class AffectedTest(unittest.TestCase):
     def test_maps_rust_paths(self) -> None:
         self.assertEqual(components_for(["crates/hiki-core/src/lib.rs"]), ["rust"])
-        self.assertEqual(components_for(["native/hiki-ffi/src/lib.rs"]), ["rust"])
+        self.assertEqual(components_for(["crates/hiki-ffi/src/lib.rs"]), ["rust"])
 
     def test_maps_multiple_components(self) -> None:
         affected = components_for(["crates/hiki-api/src/lib.rs", "apps/android/build.gradle.kts"])

@@ -20,6 +20,4 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "hiki-ide"
-
-include(":apps:android")
+rootProject.name = "hiki-android"

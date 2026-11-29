@@ -10,21 +10,13 @@ from pathlib import Path
 COMPONENTS: dict[str, tuple[str, ...]] = {
     "rust": (
         "crates/",
-        "native/",
-        "tests/integration/",
         "Cargo.toml",
         "Cargo.lock",
         "rust-toolchain.toml",
         "rustfmt.toml",
         "clippy.toml",
     ),
-    "android": (
-        "apps/android/",
-        "gradle/",
-        "settings.gradle.kts",
-        "build.gradle.kts",
-        "gradle.properties",
-    ),
+    "android": ("apps/android/",),
     "typescript": (
         "sdk/typescript/",
         "extensions/",
@@ -33,10 +25,9 @@ COMPONENTS: dict[str, tuple[str, ...]] = {
         ".prettierrc.json",
         ".prettierignore",
     ),
-    "python": ("sdk/python/", "tools/dev/", "pyproject.toml"),
+    "python": ("sdk/python/", "tools/", "pyproject.toml"),
     "docs": (
         "docs/",
-        "brand/",
         "README.md",
         "CONTRIBUTING.md",
         "SECURITY.md",
@@ -44,6 +35,7 @@ COMPONENTS: dict[str, tuple[str, ...]] = {
         "AGENTS.md",
         "NOTICE",
     ),
+    "packaging": ("debian/",),
     "ci": (".github/",),
 }
 

@@ -1,4 +1,4 @@
-# Native FFI (`native/hiki-ffi`)
+# Native FFI (`crates/hiki-ffi`)
 
 ## Purpose
 
@@ -27,7 +27,7 @@ Ownership rules: the library allocates every returned string; the caller frees i
 
 ## Header
 
-`native/hiki-ffi/include/hiki.h` is the single source of truth for hosts. It is installed by the
+`crates/hiki-ffi/include/hiki.h` is the single source of truth for hosts. It is installed by the
 Linux packaging and consumed by the Android JNI bridge.
 
 ## Testing

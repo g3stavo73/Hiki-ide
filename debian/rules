@@ -17,5 +17,5 @@ override_dh_auto_test:
 override_dh_auto_install:
 	install -Dm755 target/release/libhiki_ffi.so \
 		debian/hiki-ffi/usr/lib/$(DEB_HOST_MULTIARCH)/libhiki_ffi.so
-	install -Dm644 native/hiki-ffi/include/hiki.h \
+	install -Dm644 crates/hiki-ffi/include/hiki.h \
 		debian/hiki-ffi/usr/include/hiki.h

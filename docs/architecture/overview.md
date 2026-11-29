@@ -32,7 +32,7 @@ Hiki API.
 | Hiki Engine      | `crates/hiki-engine`           | core, editor-engine, extension-engine |
 | Hiki API         | `crates/hiki-api`              | core, engine                          |
 | Rust SDK         | `crates/hiki-sdk`              | api, core                             |
-| Native FFI       | `native/hiki-ffi`              | api, core                             |
+| Native FFI       | `crates/hiki-ffi`              | api, core                             |
 | TypeScript SDK   | `sdk/typescript`               | API contract (JSON)                   |
 | Python SDK       | `sdk/python`                   | API contract (JSON)                   |
 | Android app      | `apps/android`                 | API contract (via FFI/JNI)            |
@@ -45,7 +45,7 @@ application never links engine internals directly.
 The Hiki API is the only supported entry point for platform consumers:
 
 - Every operation is described by a versioned request/response contract in `crates/hiki-api` and
-  mirrored in `schemas/hiki-api.schema.json` and the SDK type definitions.
+  mirrored in `crates/hiki-api/schema/hiki-api.schema.json` and the SDK type definitions.
 - Contracts are transport-neutral. In-process calls, the C ABI and future local IPC carry the same
   messages.
 - Consumers in any supported language use generated or hand-written bindings; they do not need to
@@ -65,4 +65,4 @@ The Hiki API is the only supported entry point for platform consumers:
 
 Components are independent Cargo packages, npm workspaces and a single Gradle module. CI builds and
 tests only affected components on pull requests and the whole workspace on the default branch. See
-`tools/dev` for the affected-path mapping.
+`tools/hiki_dev` for the affected-path mapping.

@@ -1,15 +1,6 @@
 [workspace]
 resolver = "2"
-members = [
-    "crates/hiki-core",
-    "crates/hiki-api",
-    "crates/hiki-engine",
-    "crates/hiki-editor-engine",
-    "crates/hiki-extension-engine",
-    "crates/hiki-sdk",
-    "native/hiki-ffi",
-    "tests/integration",
-]
+members = ["crates/*"]
 
 [workspace.package]
 version = "0.1.0"
@@ -26,7 +17,7 @@ hiki-engine = { path = "crates/hiki-engine" }
 hiki-editor-engine = { path = "crates/hiki-editor-engine" }
 hiki-extension-engine = { path = "crates/hiki-extension-engine" }
 hiki-sdk = { path = "crates/hiki-sdk" }
-hiki-ffi = { path = "native/hiki-ffi" }
+hiki-ffi = { path = "crates/hiki-ffi" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"

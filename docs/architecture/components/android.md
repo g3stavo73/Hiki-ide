@@ -38,7 +38,7 @@ apps/android/src/main/kotlin/dev/hiki/ide/
 - Long-running work happens off the main thread; view models expose `StateFlow`.
 - Every new screen has a preview and a unit test for its state holder.
 - Strings live in `res/values/strings.xml`; no hard-coded user-facing text.
-- Min SDK 26, target and compile SDK from `gradle/libs.versions.toml`.
+- Min SDK 26, target and compile SDK from `apps/android/gradle/libs.versions.toml`.
 
 ## Testing
 

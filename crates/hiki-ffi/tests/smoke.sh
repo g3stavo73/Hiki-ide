@@ -8,8 +8,8 @@ readonly BINARY="${ROOT}/target/hiki-ffi-smoke"
 
 cargo build -p hiki-ffi --manifest-path "${ROOT}/Cargo.toml"
 cc -std=c11 -Wall -Wextra -Werror \
-    -I "${ROOT}/native/hiki-ffi/include" \
-    "${ROOT}/native/hiki-ffi/tests/smoke.c" \
+    -I "${ROOT}/crates/hiki-ffi/include" \
+    "${ROOT}/crates/hiki-ffi/tests/smoke.c" \
     -L "${ROOT}/target/debug" -lhiki_ffi \
     -o "${BINARY}"
 LD_LIBRARY_PATH="${ROOT}/target/debug${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}" "${BINARY}"

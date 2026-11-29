@@ -25,7 +25,7 @@ process.
 - Cross-component changes are atomic and reviewable in one pull request.
 - A single CI pipeline can validate integration as well as isolated components.
 - The repository grows large; clone size and CI time must be managed with selective builds.
-- Contributors need a heavier local toolchain; `linux/scripts/bootstrap.sh` and `hiki-dev doctor`
+- Contributors need a heavier local toolchain; `tools/bootstrap.sh` and `hiki-dev doctor`
   reduce the setup cost.
 - Access control is repository-wide; component-level ownership is expressed with `CODEOWNERS`
   rather than separate repositories.

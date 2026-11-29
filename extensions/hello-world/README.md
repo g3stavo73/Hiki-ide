@@ -7,5 +7,5 @@ npm run build
 npm test
 ```
 
-The manifest is validated against `schemas/extension-manifest.schema.json` by
+The manifest is validated against `crates/hiki-extension-engine/schema/extension-manifest.schema.json` by
 `hiki-dev lint --schemas`.

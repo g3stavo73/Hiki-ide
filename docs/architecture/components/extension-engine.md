@@ -7,7 +7,7 @@ mechanics are intentionally separate from this contract.
 
 ## Responsibilities
 
-- Parse and validate extension manifests (`schemas/extension-manifest.schema.json`).
+- Parse and validate extension manifests (`crates/hiki-extension-engine/schema/extension-manifest.schema.json`).
 - Model permissions and refuse undeclared capabilities.
 - Check host API compatibility ranges before installation.
 - Track installed extensions and their enabled state.

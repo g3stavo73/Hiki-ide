@@ -15,14 +15,15 @@ The Gradle wrapper JAR is not committed. Generate it once with a local Gradle in
 gradle wrapper --gradle-version 8.10.2
 ```
 
-CI uses `gradle/actions/setup-gradle`, which provides Gradle without the wrapper.
+Run Gradle from this directory (`apps/android`); it is a self-contained Gradle project. CI uses
+`gradle/actions/setup-gradle`, which provides Gradle without the wrapper.
 
 ## Build and test
 
 ```bash
-gradle :apps:android:assembleDebug
-gradle :apps:android:testDebugUnitTest
-gradle :apps:android:connectedDebugAndroidTest   # requires a device or emulator
+gradle assembleDebug
+gradle testDebugUnitTest
+gradle connectedDebugAndroidTest   # requires a device or emulator
 ```
 
 ## Structure
@@ -38,5 +39,5 @@ src/main/kotlin/dev/hiki/ide/
 ## Native bridge
 
 `InMemoryHikiBridge` keeps the application runnable today. It is replaced by a JNI bridge over
-`libhiki_ffi` (`native/hiki-ffi`), which speaks the same JSON contract. The UI and view model do not
+`libhiki_ffi` (`crates/hiki-ffi`), which speaks the same JSON contract. The UI and view model do not
 change when that swap happens.

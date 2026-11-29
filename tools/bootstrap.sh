@@ -2,7 +2,7 @@
 # Installs the toolchains required to build Hiki on Debian.
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 readonly ROOT
 ASSUME_YES=false
 DRY_RUN=false
@@ -78,4 +78,4 @@ else
 fi
 
 echo
-echo "Next: ${ROOT}/linux/scripts/build.sh"
+echo "Next: hiki-dev doctor && hiki-dev build"

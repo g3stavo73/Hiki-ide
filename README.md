@@ -1,7 +1,7 @@
 # Hiki IDE
 
 <p align="center">
-  <img src="brand/hiki-mark.svg" alt="Hiki IDE mark" width="112" />
+  <img src="docs/brand/hiki-mark.svg" alt="Hiki IDE mark" width="112" />
 </p>
 
 Hiki IDE is an open-source Android development platform. The Android application, the Hiki API,
@@ -21,14 +21,14 @@ all supporting tooling live in this single repository and evolve together.
 | Editor Engine       | `crates/hiki-editor-engine`    | Rust                    | Document buffers, edits, undo/redo                             |
 | Extension Engine    | `crates/hiki-extension-engine` | Rust                    | Extension manifests, permissions, compatibility                |
 | Rust SDK            | `crates/hiki-sdk`              | Rust                    | Ergonomic client over the Hiki API                             |
-| Native FFI          | `native/hiki-ffi`              | C, Rust                 | Stable C ABI for non-Rust consumers                            |
+| Native FFI          | `crates/hiki-ffi`              | C, Rust                 | Stable C ABI for non-Rust consumers                            |
 | TypeScript SDK      | `sdk/typescript`               | TypeScript              | Extension authoring and tooling client                         |
 | Python SDK          | `sdk/python`                   | Python                  | Automation and test client                                     |
 | Extensions          | `extensions`                   | TypeScript              | Example and first-party extensions                             |
-| Linux environment   | `linux`                        | Bash, Debian packaging  | Development environment and packaging                          |
-| Tooling             | `tools/dev`                    | Python                  | Monorepo task runner and checks                                |
+| Linux environment   | `tools`, `debian`              | Bash, Debian packaging  | Bootstrap script and Debian packaging                          |
+| Tooling             | `tools/hiki_dev`               | Python                  | Monorepo task runner and checks                                |
 | Architecture        | `docs`                         | Markdown                | Charter, specifications, decisions                             |
-| Brand               | `brand`                        | SVG                     | Mark, lockups, palette and usage rules                         |
+| Brand               | `docs/brand`                   | SVG                     | Mark, lockups, palette and usage rules                         |
 
 ## Quick start
 
@@ -52,8 +52,8 @@ hiki-dev doctor
 pytest
 
 # Android application (requires JDK 17 and the Android SDK)
-gradle :apps:android:assembleDebug
-gradle :apps:android:testDebugUnitTest
+gradle -p apps/android assembleDebug
+gradle -p apps/android testDebugUnitTest
 ```
 
 `hiki-dev` is the preferred entry point because it runs the same commands CI runs:
@@ -84,7 +84,7 @@ hiki-dev build --selective # build only components affected by changed paths
 - [Monorepo charter](docs/architecture/charter.md)
 - [Technology stack](docs/architecture/technology-stack.md)
 - [Component specifications](docs/architecture/components/README.md)
-- [Brand assets and palette](brand/README.md)
+- [Brand assets and palette](docs/brand/README.md)
 - [Architecture decision records](docs/adr/README.md)
 - [Contributing](CONTRIBUTING.md)
 - [Governance](docs/governance.md)

@@ -1,6 +1,9 @@
-# hiki-dev
+# Developer tools
 
-Task runner for the Hiki IDE monorepo. It runs the same commands CI runs, from one entry point.
+Everything needed to work on the monorepo from one entry point: `hiki-dev`, the Linux bootstrap
+script, and the Debian packaging that turns the C ABI into an installable package.
+
+## hiki-dev
 
 ```bash
 python -m pip install -e '.[dev]'
@@ -14,10 +17,10 @@ hiki-dev build --selective
 Without installing, run it through the interpreter:
 
 ```bash
-PYTHONPATH=tools/dev/src python -m hiki_dev doctor
+PYTHONPATH=tools python -m hiki_dev doctor
 ```
 
-## Commands
+### Commands
 
 | Command                             | What it does                                                             |
 | ----------------------------------- | ------------------------------------------------------------------------ |
@@ -30,8 +33,34 @@ PYTHONPATH=tools/dev/src python -m hiki_dev doctor
 | `licenses`                          | Verifies that every component declares Apache-2.0                        |
 | `repo-map`                          | Prints the component-to-path mapping                                     |
 
-## Selective builds
+### Selective builds
 
 `hiki-dev build --selective --since origin/main` maps changed paths to components using
 `affected.py`. Unknown paths fall back to building everything, so a new top-level directory is never
 silently skipped.
+
+## Linux bootstrap
+
+`bootstrap.sh` installs the Debian packages and toolchains the workspace needs: build tools, Python,
+Node.js, JDK 17, shellcheck and Rust. It is idempotent, requires `--yes` to install anything, and
+supports `--dry-run`.
+
+```bash
+tools/bootstrap.sh --dry-run
+sudo tools/bootstrap.sh --yes
+```
+
+Build and test through `hiki-dev`; the bootstrap script does not duplicate those commands.
+
+## Debian packaging
+
+The `debian/` directory stays at the repository root because Debian tooling expects it in the source
+tree it builds. It produces the `hiki-ffi` package: the C ABI shared library and its header.
+
+```bash
+sudo apt install debhelper cargo rustc
+dpkg-buildpackage -us -uc -b
+```
+
+The package installs `libhiki_ffi.so` and `/usr/include/hiki.h`, so native hosts and the Android JNI
+bridge link against the same ABI.

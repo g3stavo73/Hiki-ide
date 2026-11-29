@@ -15,19 +15,19 @@ This file is for AI agents and new contributors working in the Hiki IDE monorepo
 ## Commands
 
 Run `npm install` and `python -m pip install -e '.[dev]'` once so `hiki-dev` and the Node
-tools are available. Without installing, use `PYTHONPATH=tools/dev/src python -m hiki_dev <command>`.
+tools are available. Without installing, use `PYTHONPATH=tools python -m hiki_dev <command>`.
 
-| Task                             | Command                                  |
-| -------------------------------- | ---------------------------------------- |
-| Verify toolchains                | `hiki-dev doctor`                        |
-| Format                           | `hiki-dev fmt`                           |
-| Lint                             | `hiki-dev lint`                          |
-| Test everything runnable locally | `hiki-dev test`                          |
-| Rust only                        | `cargo test --workspace`                 |
-| Android unit tests               | `gradle :apps:android:testDebugUnitTest` |
-| TypeScript                       | `npm test --workspaces`                  |
-| Python                           | `pytest`                                 |
-| Affected components only         | `hiki-dev build --selective`             |
+| Task                             | Command                                    |
+| -------------------------------- | ------------------------------------------ |
+| Verify toolchains                | `hiki-dev doctor`                          |
+| Format                           | `hiki-dev fmt`                             |
+| Lint                             | `hiki-dev lint`                            |
+| Test everything runnable locally | `hiki-dev test`                            |
+| Rust only                        | `cargo test --workspace`                   |
+| Android unit tests               | `gradle -p apps/android testDebugUnitTest` |
+| TypeScript                       | `npm test --workspaces`                    |
+| Python                           | `pytest`                                   |
+| Affected components only         | `hiki-dev build --selective`               |
 
 ## Conventions
 
@@ -43,5 +43,6 @@ tools are available. Without installing, use `PYTHONPATH=tools/dev/src python -m
 
 - New public API operation: `crates/hiki-api` + SDK types + `docs/architecture/components/hiki-api.md`.
 - New engine: implement `hiki_engine::Engine` and register it in the engine registry.
-- New extension capability: `crates/hiki-extension-engine` manifest + schema in `schemas/`.
+- New extension capability: `crates/hiki-extension-engine` manifest + schema in
+  `crates/hiki-extension-engine/schema/`.
 - Cross-cutting decision: add an ADR in `docs/adr` before implementing.

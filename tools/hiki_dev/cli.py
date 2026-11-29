@@ -14,7 +14,7 @@ from typing import Any
 from hiki_dev.affected import COMPONENTS, changed_files, components_for
 from hiki_dev.schemas import load_json, validate_manifest
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[2]
 
 REQUIRED_TOOLS = ("cargo", "node", "npm", "python3")
 OPTIONAL_TOOLS = ("java", "gradle", "shellcheck")
@@ -23,7 +23,7 @@ REQUIRED_PATHS = (
     "Cargo.toml",
     "pyproject.toml",
     "package.json",
-    "settings.gradle.kts",
+    "apps/android/settings.gradle.kts",
     "apps/android",
     "crates/hiki-core",
     "crates/hiki-api",
@@ -31,11 +31,12 @@ REQUIRED_PATHS = (
     "crates/hiki-editor-engine",
     "crates/hiki-extension-engine",
     "crates/hiki-sdk",
-    "native/hiki-ffi",
+    "crates/hiki-ffi",
+    "crates/hiki-integration-tests",
     "sdk/typescript",
     "sdk/python",
     "extensions",
-    "linux",
+    "tools/hiki_dev",
     "docs",
 )
 
@@ -126,7 +127,7 @@ def cmd_fmt(args: argparse.Namespace) -> int:
                 "ruff format",
                 [*ruff, "format"]
                 + (["--check"] if check else [])
-                + ["tools/dev/src", "sdk/python"],
+                + ["tools/hiki_dev", "sdk/python"],
                 dry_run=args.dry_run,
             )
         )
@@ -161,7 +162,7 @@ def cmd_lint(args: argparse.Namespace) -> int:
         codes.append(
             step(
                 "ruff check",
-                [*ruff, "check", "tools/dev/src", "tools/dev/tests", "sdk/python"],
+                [*ruff, "check", "tools/hiki_dev", "tools/tests", "sdk/python"],
                 dry_run=args.dry_run,
             )
         )
@@ -183,18 +184,17 @@ def cmd_lint(args: argparse.Namespace) -> int:
                     "SECURITY.md",
                     "CODE_OF_CONDUCT.md",
                     "AGENTS.md",
-                    "brand/README.md",
                     "docs/**/*.md",
                 ],
                 dry_run=args.dry_run,
             )
         )
 
-    smoke = ROOT / "native" / "hiki-ffi" / "tests" / "smoke.sh"
+    smoke = ROOT / "crates" / "hiki-ffi" / "tests" / "smoke.sh"
     if tool("cc") and smoke.exists():
         codes.append(step("ffi smoke", ["bash", str(smoke)], dry_run=args.dry_run))
 
-    scripts = sorted((ROOT / "linux" / "scripts").glob("*.sh"))
+    scripts = sorted((ROOT / "tools").glob("*.sh"))
     for script in scripts:
         codes.append(
             step(f"bash -n {script.name}", ["bash", "-n", str(script)], dry_run=args.dry_run)
@@ -228,7 +228,7 @@ def cmd_test(args: argparse.Namespace) -> int:
             codes.append(
                 step(
                     "android unit tests",
-                    ["gradle", ":apps:android:testDebugUnitTest"],
+                    ["gradle", "-p", "apps/android", "testDebugUnitTest"],
                     dry_run=args.dry_run,
                 )
             )
@@ -268,7 +268,7 @@ def cmd_build(args: argparse.Namespace) -> int:
                 codes.append(
                     step(
                         "android build",
-                        ["gradle", ":apps:android:assembleDebug"],
+                        ["gradle", "-p", "apps/android", "assembleDebug"],
                         dry_run=args.dry_run,
                     )
                 )
@@ -278,7 +278,7 @@ def cmd_build(args: argparse.Namespace) -> int:
             codes.append(
                 step(
                     "python compile",
-                    [sys.executable, "-m", "compileall", "-q", "tools/dev/src", "sdk/python/src"],
+                    [sys.executable, "-m", "compileall", "-q", "tools/hiki_dev", "sdk/python/src"],
                     dry_run=args.dry_run,
                 )
             )
@@ -292,8 +292,11 @@ def cmd_schemas(args: argparse.Namespace) -> int:
     print("\n== schemas ==", flush=True)
     problems: list[str] = []
 
-    for name in ("hiki-api.schema.json", "extension-manifest.schema.json"):
-        path = ROOT / "schemas" / name
+    schema_paths = (
+        ROOT / "crates" / "hiki-api" / "schema" / "hiki-api.schema.json",
+        ROOT / "crates" / "hiki-extension-engine" / "schema" / "extension-manifest.schema.json",
+    )
+    for path in schema_paths:
         try:
             schema = load_json(path)
         except (OSError, ValueError) as error:
@@ -336,7 +339,12 @@ def cmd_licenses(args: argparse.Namespace) -> int:
             (str(manifest.relative_to(ROOT)), _license_text(data["project"]["license"]))
         )
 
-    for manifest in [ROOT / "package.json", *sorted(ROOT.glob("sdk/*/package.json"))]:
+    manifests = [
+        ROOT / "package.json",
+        *sorted(ROOT.glob("sdk/*/package.json")),
+        *sorted(ROOT.glob("extensions/*/package.json")),
+    ]
+    for manifest in manifests:
         data: dict[str, Any] = json.loads(manifest.read_text(encoding="utf-8"))
         findings.append((str(manifest.relative_to(ROOT)), str(data.get("license", "MISSING"))))
 

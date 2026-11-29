@@ -12,8 +12,8 @@ alters a public surface must update the matching document in the same pull reque
 | Editor Engine       | [editor-engine.md](editor-engine.md)       | `hiki-editor-engine`                       |
 | Extension Engine    | [extension-engine.md](extension-engine.md) | `hiki-extension-engine`                    |
 | SDKs                | [sdk.md](sdk.md)                           | `hiki-sdk`, `sdk/typescript`, `sdk/python` |
-| Native FFI          | [native-ffi.md](native-ffi.md)             | `native/hiki-ffi`                          |
-| Linux environment   | [linux.md](linux.md)                       | `linux`                                    |
+| Native FFI          | [native-ffi.md](native-ffi.md)             | `crates/hiki-ffi`                          |
+| Linux environment   | [linux.md](linux.md)                       | `tools`, `debian`                          |
 
 ## Boundary checklist
 

@@ -8,11 +8,11 @@ justification; competing implementations of the same subsystem are not allowed.
 | Kotlin                  | Android application, native UI, platform integration, lifecycle             | `apps/android`                 |
 | Jetpack Compose         | Principal UI framework                                                      | `apps/android`                 |
 | Rust                    | Hiki Core, Hiki API implementation, engines, performance-sensitive services | `crates/*`                     |
-| C                       | Low-level native infrastructure, stable ABI, Rust/native boundary           | `native/hiki-ffi`              |
+| C                       | Low-level native infrastructure, stable ABI, Rust/native boundary           | `crates/hiki-ffi`              |
 | Java                    | JVM interoperability, Android/JVM library compatibility                     | `apps/android` interop         |
-| C++                     | Specialized native components and existing C++ libraries only               | `native/` (justified per use)  |
+| C++                     | Specialized native components and existing C++ libraries only               | `crates/` (justified per use)  |
 | TypeScript / JavaScript | Extensions, developer tooling, automation, bindings                         | `sdk/typescript`, `extensions` |
-| Python                  | Development utilities, automation, test infrastructure                      | `tools/dev`, `sdk/python`      |
+| Python                  | Development utilities, automation, test infrastructure                      | `tools/hiki_dev`, `sdk/python` |
 | Bash                    | Linux environment, Debian integration, workflow scripts                     | `linux`                        |
 | XML                     | Android resources, manifests, configuration formats                         | `apps/android`                 |
 
@@ -27,10 +27,10 @@ justification; competing implementations of the same subsystem are not allowed.
 
 ## Toolchain versions
 
-| Tool                  | Version           | Source of truth                     |
-| --------------------- | ----------------- | ----------------------------------- |
-| Rust                  | stable, MSRV 1.82 | `rust-toolchain.toml`, `Cargo.toml` |
-| Node.js               | 20+               | `package.json` `engines`            |
-| Python                | 3.11+             | `pyproject.toml`                    |
-| JDK                   | 17                | `gradle/libs.versions.toml`         |
-| Android Gradle Plugin | 8.7               | `gradle/libs.versions.toml`         |
+| Tool                  | Version           | Source of truth                          |
+| --------------------- | ----------------- | ---------------------------------------- |
+| Rust                  | stable, MSRV 1.82 | `rust-toolchain.toml`, `Cargo.toml`      |
+| Node.js               | 20+               | `package.json` `engines`                 |
+| Python                | 3.11+             | `pyproject.toml`                         |
+| JDK                   | 17                | `apps/android/gradle/libs.versions.toml` |
+| Android Gradle Plugin | 8.7               | `apps/android/gradle/libs.versions.toml` |

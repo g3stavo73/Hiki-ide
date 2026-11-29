@@ -118,14 +118,16 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
       - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.10.2'
+          gradle-version: '8.14.8'
       - run: gradle testDebugUnitTest
         working-directory: apps/android
       - run: gradle assembleDebug
+        working-directory: apps/android
+      - run: gradle assembleDebugAndroidTest
         working-directory: apps/android
 
   docs:
